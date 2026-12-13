@@ -59,7 +59,7 @@
         <span class="post-meta-item-icon">
             <i class="ri-quill-pen-line"></i>
             <span class="post-meta-item-text"> 字数统计:</span>
-            <span class="post-count">3.3k</span>
+            <span class="post-count">2.9k</span>
         </span>
     </span>
 
@@ -68,7 +68,7 @@
         <span class="post-meta-item-icon">
             <i class="ri-book-open-line"></i>
             <span class="post-meta-item-text"> 阅读时长≈</span>
-            <span class="post-count">13 分钟</span>
+            <span class="post-count">11 分钟</span>
         </span>
     </span>
 </div>
@@ -95,13 +95,22 @@
 </blockquote>
 <p>个人倾向于使用 Miniconda</p>
 <h1 id="miniconda-安装">miniconda 安装</h1>
-<p><a target="_blank" rel="noopener" href="https://docs.anaconda.net.cn/miniconda/install/#quick-command-line-install">官网</a> 安装指南如下</p>
-<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">mkdir -p ~/miniconda3</span><br><span class="line">wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh -O ~/miniconda3/miniconda.sh</span><br><span class="line">bash ~/miniconda3/miniconda.sh</span><br></pre></td></tr></table></figure>
-<p>原本这里执行静默安装，但是我看这样安装不会加入 <code>.bashrc</code> 中的环境变量，还是手动安装好。</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">bash ~/miniconda3/miniconda.sh -b -u -p ~/miniconda3</span><br></pre></td></tr></table></figure>
-<blockquote>
-<p><strong>执行效果</strong>：脚本会将 Miniconda 的所有文件解压到 <code>~/miniconda3</code>，并将其 <code>bin</code> 目录添加到当前 shell 的 <code>PATH</code>（但不会永久生效，需要后续初始化）。整个过程<strong>没有任何输出</strong>（除非出错），适合后台运行。</p>
-</blockquote>
+<p><a target="_blank" rel="noopener" href="https://www.anaconda.com/docs/getting-started/miniconda/install/linux-install">官网</a> 安装指南如下</p>
+<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">curl -O https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh</span><br><span class="line">bash ~/Miniconda3-latest-Linux-x86_64.sh</span><br></pre></td></tr></table></figure>
+<p>按照提示操作：</p>
+<ul>
+<li>阅读并同意许可协议 (输入 “yes”)。</li>
+<li>选择安装路径
+<ul>
+<li>这个路径需要是一个事先不存在的路径，不然会报错路径已存在，目的是确保不会覆盖之前安装的conda；</li>
+<li>如果一定要安装在一个事先存在的路径（确定没有该路径下没有conda安装后的文件），可以在 bash 命令后加入一个 <code>-u</code> 选项。</li>
+</ul></li>
+<li>选择“yes”以初始化 Miniconda。</li>
+</ul>
+<p>安装完成会提示 “Thank you for installing Miniconda3!”</p>
+<p>安装完成后安装路径中会存在 <code>bin</code> 、<code>envs</code> 等文件夹。</p>
+<p>需要手动刷新一下环境（也可以重开窗口），通过查看 conda 版本确定是否安装成功。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">source ~/.bashrc</span><br><span class="line">conda --version</span><br></pre></td></tr></table></figure>
 <h2 id="centos-7系统的做法">CentOS 7系统的做法</h2>
 <p>遭遇报错</p>
 <figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta prompt_">$ </span><span class="language-bash">bash ~/miniconda3/miniconda.sh</span></span><br><span class="line">Installer requires GLIBC &gt;=2.28, but system has 2.17.</span><br></pre></td></tr></table></figure>
@@ -115,35 +124,23 @@
 <ol type="1">
 <li><p><strong>确定兼容版本</strong>：官方建议，选择 <strong>2023 年及以前</strong>的版本。具体来说，<code>Miniconda3-py39_23.5.2-0</code> 是一个被广泛验证可行的版本。</p></li>
 <li><p><strong>执行安装命令</strong>：</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 1. 下载兼容的旧版安装脚本</span></span><br><span class="line">wget https://repo.anaconda.com/miniconda/Miniconda3-py39_23.5.2-0-Linux-x86_64.sh</span><br><span class="line"></span><br><span class="line"><span class="comment"># 2. 执行安装 (注意：将路径替换为你实际的安装目录)</span></span><br><span class="line">bash Miniconda3-py39_23.5.2-0-Linux-x86_64.sh</span><br><span class="line"></span><br><span class="line"><span class="comment"># 3. (可选) 删除安装脚本</span></span><br><span class="line"><span class="comment"># rm Miniconda3-py39_23.5.2-0-Linux-x86_64.sh</span></span><br><span class="line"><span class="built_in">mv</span> Miniconda3-py39_23.5.2-0-Linux-x86_64.sh ~/miniconda3</span><br></pre></td></tr></table></figure></li>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 1. 下载兼容的旧版安装脚本</span></span><br><span class="line">wget https://repo.anaconda.com/miniconda/Miniconda3-py39_23.5.2-0-Linux-x86_64.sh</span><br><span class="line"></span><br><span class="line"><span class="comment"># 2. 执行安装 (注意：将路径替换为你实际的安装目录)</span></span><br><span class="line">bash Miniconda3-py39_23.5.2-0-Linux-x86_64.sh</span><br></pre></td></tr></table></figure></li>
 </ol>
 <p>这样安装的 Miniconda 基础环境是 Python 3.9，但你后续完全可以创建 Python 3.10、3.11 等更高版本的虚拟环境，不受任何影响。</p>
-<h2 id="我之前的做法">我之前的做法</h2>
-<p>先下载一个 bash 脚本</p>
-<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">wget https://mirrors.tuna.tsinghua.edu.cn/anaconda/miniconda/Miniconda3-latest-Linux-x86_64.sh</span><br></pre></td></tr></table></figure>
-<p>如果 <code>wget</code> 不行，可以尝试使用 <code>curl</code> 进行下载，或者手动下载然后上传到服务器</p>
-<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">curl -O https://mirrors.tuna.tsinghua.edu.cn/anaconda/miniconda/Miniconda3-latest-Linux-x86_64.sh</span><br></pre></td></tr></table></figure>
-<p>运行如下代码进行安装 miniconda</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">bash Miniconda3-latest-Linux-x86_64.sh</span><br></pre></td></tr></table></figure>
-<p>按照提示操作：</p>
-<ul>
-<li>阅读并同意许可协议 (输入 “yes”)。</li>
-<li>选择安装路径（我这里改为 <code>/data/software/miniconda3</code>）。</li>
-<li>选择“yes”以初始化 Miniconda。</li>
-</ul>
-<p>安装完成后刷新一下环境变了，通过查看 conda 版本确定是否安装成功。</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">source ~/.bashrc</span><br><span class="line">conda --version</span><br></pre></td></tr></table></figure>
 <h1 id="添加-channel">添加 channel</h1>
 <p><code>defaults</code> 和 <code>conda-forge</code> 是 Conda 生态中最核心的两个包通道（Channel），你可以把它们理解为 <strong>“软件源”或“应用商店”</strong>。</p>
 <p>它们最核心的区别在于：<strong>defaults 是 Anaconda 公司官方维护的“稳定、精选”源；而 conda-forge 是社区驱动的、包更多、更新更快的“社区宝库”</strong>。</p>
 <p>二者可能不兼容，因此我这里去除了 <code>defaults</code> ，只保留 <code>conda-forge</code> 。</p>
 <p>为了避免以后每次安装都要敲 <code>-c conda-forge -c bioconda</code>，你可以在登录节点执行一次永久配置：</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br></pre></td><td class="code"><pre><span class="line"># 清空现有频道列表</span><br><span class="line"># 如果第一次运行会报错，采用第二行命令</span><br><span class="line">conda config --remove-key channels</span><br><span class="line"># conda config --set channels &quot;&quot;</span><br><span class="line"></span><br><span class="line"># 1. 添加 conda-forge 并设为最高优先级（必须最先添加，因为越后添加优先级越高）</span><br><span class="line">conda config --add channels bioconda      # 中间</span><br><span class="line">conda config --add channels conda-forge   # 最前面（最高优先级）</span><br><span class="line"></span><br><span class="line"># 2. 开启严格优先级（Strict）——这是关键，能彻底避免此类冲突</span><br><span class="line">conda config --set channel_priority strict</span><br><span class="line"></span><br><span class="line"># 3. 必须手动删掉 defaults，不然我试过了 defaults 一直在</span><br><span class="line">conda config --remove channels defaults     # 有就删，没有会报 not in channels 可忽略</span><br><span class="line">conda config --show channels # 确认删除</span><br><span class="line"></span><br><span class="line"># 4. （可选但强烈推荐）切换至 libmamba 求解器以提升速度</span><br><span class="line"># 这就和 mamba 完全一样了，mamba 内核也是libmamba</span><br><span class="line">conda install -n base conda-libmamba-solver</span><br><span class="line">conda config --set solver libmamba</span><br><span class="line">conda config --show solver # 确认默认求解器</span><br></pre></td></tr></table></figure>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line"># 清空现有频道列表</span><br><span class="line"># 如果第一次运行会报错，采用第二行命令</span><br><span class="line">conda config --remove-key channels</span><br><span class="line"># conda config --set channels &quot;&quot;</span><br><span class="line"></span><br><span class="line"># 1. 添加 conda-forge 并设为最高优先级（必须最先添加，因为越后添加优先级越高）</span><br><span class="line">conda config --add channels bioconda      # 中间</span><br><span class="line">conda config --add channels conda-forge   # 最前面（最高优先级）</span><br><span class="line"></span><br><span class="line"># 2. 开启严格优先级（Strict）——这是关键，能彻底避免此类冲突</span><br><span class="line">conda config --set channel_priority strict</span><br><span class="line"></span><br><span class="line"># 3. 必须手动删掉 defaults，不然我试过了 defaults 一直在</span><br><span class="line">conda config --remove channels defaults     # 有就删，没有会报 not in channels 可忽略</span><br><span class="line">conda config --show channels # 确认删除</span><br></pre></td></tr></table></figure>
 <p>通过运行以下命令来查看当前 Conda 配置的 Channels：</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">conda config --show channels</span><br></pre></td></tr></table></figure>
-<p>通过下面的命令可以一键删除所有已添加的频道（包括镜像源），恢复默认的 <code>defaults</code> 频道。</p>
-<p>这个是我发现有些时候用 清华源会导致包安装错误，出现 <code>File not valid: file size doesn't match expectation</code> 的问题，但是恢复为默认的 <code>defaults</code> 频道就没有问题。</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">conda config --remove-key channels</span><br></pre></td></tr></table></figure>
+<h2 id="安装包时指定-channels">安装包时指定 channels</h2>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">$ conda install scipy --channel conda-forge --channel bioconda</span><br></pre></td></tr></table></figure>
+<p>优先级从左到右递减</p>
+<blockquote>
+<p>Priority decreases from left to right - the first argument is higher priority than the second.</p>
+</blockquote>
 <h1 id="设置环境变量-root">设置环境变量-root</h1>
 <p>root 安装 conda 后只是修改 root 账号本身的 <code>.bashrc</code> 文件，也就是只是修改了 root 账号的环境变量，如果要使得所有用户都能使用 Miniconda（而不只是某个特定用户），可以将 Miniconda 的路径添加到系统的全局配置文件中。</p>
 <p>编辑 <code>/etc/profile</code> 文件，添加 Miniconda 路径</p>
@@ -192,74 +189,21 @@
 </tr>
 </tbody>
 </table>
-<h1 id="安装包时指定-channels">安装包时指定 channels</h1>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">$ conda install scipy --channel conda-forge --channel bioconda</span><br></pre></td></tr></table></figure>
-<p>优先级从左到右递减</p>
-<blockquote>
-<p>Priority decreases from left to right - the first argument is higher priority than the second.</p>
-</blockquote>
-<h1 id="更新-python-其它软件通用">更新 python （其它软件通用）</h1>
-<p>安装 conda 会自带 python ，应该是 conda 能支持的最新的</p>
-<ol type="1">
-<li><strong>检查当前 Python 版本</strong></li>
-</ol>
-<p>首先，检查当前环境中 Python 的版本，以确认您需要更新：</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">conda list python</span><br></pre></td></tr></table></figure>
-<p>或</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">python --version</span><br></pre></td></tr></table></figure>
-<p>这会显示当前环境中安装的 Python 版本。</p>
-<ol start="2" type="1">
-<li><strong>更新 Conda</strong></li>
-</ol>
-<p>更新 Conda 本身，确保使用的是最新版本的 <code>conda</code>：</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">conda update conda</span><br></pre></td></tr></table></figure>
-<ol start="3" type="1">
-<li><strong>更新 Python</strong></li>
-</ol>
-<p>然后，您可以更新 Python 版本。您可以选择指定您需要的 Python 版本，或者让 Conda 更新到可用的最新版本（<strong>Conda 可用的最新版本可能会落后于实际最新版本</strong>，比如 python 现在的最新版本是 3.13 ，但是我an）。</p>
-<p>​ 3.1 <strong>更新到最新版本的 Python</strong>：</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">conda update python</span><br></pre></td></tr></table></figure>
-<p>​ 3.2 <strong>安装指定版本的 Python</strong>：</p>
-<p>如果您想更新到特定版本的 Python，例如 Python 3.9.5 (如果是降低版本，最好还是在一个虚拟环境中安装，避免弄乱主环境)：</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">conda install python=3.9.5</span><br></pre></td></tr></table></figure>
-<p>这将安装您指定版本的 Python，同时更新环境中的其他依赖包。</p>
-<ol start="4" type="1">
-<li><strong>验证更新</strong></li>
-</ol>
-<p>更新完成后，您可以通过以下命令验证 Python 的版本是否已更新：</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">python --version</span><br></pre></td></tr></table></figure>
-<p>或者：</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">conda list python</span><br></pre></td></tr></table></figure>
-<ol start="5" type="1">
-<li><strong>如果遇到依赖问题</strong></li>
-</ol>
-<p>有时更新 Python 版本可能会导致依赖包的兼容性问题。您可以通过创建一个新的环境来避免这些问题：</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">conda create --name new_env python=3.12.9</span><br><span class="line">conda activate new_env # 激活环境</span><br><span class="line">conda deactivate      # 退出环境</span><br></pre></td></tr></table></figure>
-<p>这样会创建一个新的环境，使用您指定的 Python 版本。</p>
-<h1 id="安装-python-包">安装 python 包</h1>
-<p>建议优先使用 conda 安装，只有在conda 中没有的情况下才用 pip 安装，因为二者之间可能产生冲突。</p>
-<h1 id="安装-r">安装 R</h1>
-<p>先查找一下 r</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">conda search r</span><br></pre></td></tr></table></figure>
-<p>安装 r</p>
-<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">conda install -c conda-forge r=4.1</span><br></pre></td></tr></table></figure>
-<p>看一下版本</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">which R</span><br><span class="line">R --version</span><br></pre></td></tr></table></figure>
-<h1 id="安装-r-包">安装 R 包</h1>
-<p>在 Conda 环境中安装 R 后，优先通过 <code>conda</code> 安装 R 的常用包，其次通过 <code>install.packages()</code> 安装。</p>
-<p>在 conda 中的 R 包命名规则为：Conda 中的 R 包名前缀为 <code>r-</code>（如 <code>r-dplyr</code>），Bioconductor 包前缀为<code>bioconductor-</code>。</p>
-<p>例如，安装常用的 R 包 <code>ggplot2</code>：</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">conda install r-ggplot2</span><br></pre></td></tr></table></figure>
-<p>我之前一直使用 <code>install.packages()</code> 安装R包。</p>
+<h1 id="切换使用-libmamba-求解器">切换使用 libmamba 求解器</h1>
+<p>从 <strong>Conda 23.10.0</strong> 版本开始，<code>libmamba</code> 就正式成为了默认的依赖求解器，对于这个版本及以上的 Conda，确实<strong>无需再手动安装或进行额外设置</strong>。</p>
+<p>但是我上面使用的是 23.5.2 版本的旧版 conda ，因此还需要安装和设置。</p>
+<p>安装插件并设置如下，需要从已锁定的 <code>conda-forge</code> 频道安装该插件。</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># conda install -n base conda-libmamba-solver # 测试了23版本都不用下载，内置有该插件</span></span><br><span class="line">conda config --<span class="built_in">set</span> solver libmamba</span><br></pre></td></tr></table></figure>
+<p>我在曙光云服务器上的登录节点安装因为内存占用过多失败了（计算节点也测试了，计算节点无网络无法安装），后面测试了不用安装，貌似23.x都内置了该插件，只是没有启用。</p>
+<p>验证命令如下，如果输出为 <code>solver: libmamba</code> 即表示设置成功。</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">conda config --show solver</span><br></pre></td></tr></table></figure>
 <h1 id="创建虚拟环境">创建虚拟环境</h1>
 <p>最标准的创建语法如下，推荐指定 Python 版本以确保环境一致性：</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">conda create -n your_env_name python=3.12</span><br></pre></td></tr></table></figure>
-<p>也可以通过 -p 指定个人路径</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">conda create -p /完整路径/环境名 python=3.10</span><br></pre></td></tr></table></figure>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">conda create -n zhouziwen python=3.12</span><br></pre></td></tr></table></figure>
 <h2 id="查看所有虚拟环境">查看所有虚拟环境</h2>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">conda env list</span><br></pre></td></tr></table></figure>
 <h2 id="进入和退出环境激活与停用">进入和退出环境（激活与停用）</h2>
-<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta prompt_"># </span><span class="language-bash">1. 进入（激活）某个环境</span></span><br><span class="line">conda activate my_project</span><br><span class="line"><span class="meta prompt_"></span></span><br><span class="line"><span class="meta prompt_"># </span><span class="language-bash">2. 退出当前环境（回到 base 环境）</span></span><br><span class="line">conda deactivate</span><br></pre></td></tr></table></figure>
+<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta prompt_"># </span><span class="language-bash">1. 进入（激活）某个环境</span></span><br><span class="line">conda activate zhouziwen</span><br><span class="line"><span class="meta prompt_"></span></span><br><span class="line"><span class="meta prompt_"># </span><span class="language-bash">2. 退出当前环境（回到 base 环境）</span></span><br><span class="line">conda deactivate</span><br></pre></td></tr></table></figure>
 <h2 id="导出环境配置">导出环境配置</h2>
 <p>当你在一个环境里调试好了代码，想把它发给同事或者在另一台电脑（比如超算）上复现时，需要导出配置文件。</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 在当前环境下执行，生成一个 environment.yml 文件</span></span><br><span class="line">conda <span class="built_in">env</span> <span class="built_in">export</span> &gt; environment.yml</span><br></pre></td></tr></table></figure>
@@ -274,6 +218,19 @@
 <li>删除前必须<strong>先退出</strong>该环境（<code>conda deactivate</code>），不能在环境内部删除自己。</li>
 <li><code>--all</code>参数表示删除这个环境里的所有包和缓存。</li>
 </ul>
+<h1 id="安装-r">安装 R</h1>
+<p>先查找一下 r</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">conda search -c conda-forge r-base</span><br></pre></td></tr></table></figure>
+<p>安装 r （和我之前的版本一致，这样可以直接复制黏贴R包，不用重新安装下载，路径举例为 <code>~/miniconda3/envs/zhouziwen/lib/R/library</code> ）</p>
+<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">conda install -c conda-forge r-base=4.1.3</span><br></pre></td></tr></table></figure>
+<p>看一下版本</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">which R</span><br><span class="line">R --version</span><br></pre></td></tr></table></figure>
+<h1 id="安装-r-包">安装 R 包</h1>
+<p>在 Conda 环境中安装 R 后，优先通过 <code>conda</code> 安装 R 的常用包，其次通过 <code>install.packages()</code> 安装。</p>
+<p>在 conda 中的 R 包命名规则为：Conda 中的 R 包名前缀为 <code>r-</code>（如 <code>r-dplyr</code>），Bioconductor 包前缀为<code>bioconductor-</code>。</p>
+<p>例如，安装常用的 R 包 <code>ggplot2</code>：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">conda install r-ggplot2</span><br></pre></td></tr></table></figure>
+<p>我之前一直使用 <code>install.packages()</code> 安装R包。</p>
 <h1 id="重装conda">重装conda</h1>
 <h2 id="重装系统">重装系统</h2>
 <p>如果是要重装系统了，那么有一个简单的方法可以保存原来的 conda 环境，首先我们将原来的 miniconda3 安装包 和 home 路径下的 <code>.bashrc</code> ，<code>.condarc</code> （如果是 root ，则可能还有 <code>/etc/profile</code> ）保存下来。</p>

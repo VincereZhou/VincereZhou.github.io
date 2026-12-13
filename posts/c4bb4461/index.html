@@ -72,7 +72,7 @@
         <span class="post-meta-item-icon">
             <i class="ri-quill-pen-line"></i>
             <span class="post-meta-item-text"> 字数统计:</span>
-            <span class="post-count">1.1k</span>
+            <span class="post-count">1.2k</span>
         </span>
     </span>
 
@@ -100,7 +100,10 @@
 <span id="more"></span>
 <h1 id="第一种方式复制黏贴-library-文件夹">第一种方式，复制黏贴 <code>library</code> 文件夹</h1>
 <p>如果你在两个服务器中安装的 R 的版本相同，那么最简单的方式就是从旧服务器中R的目录中找到 <code>library</code> 文件夹（比如我的在 <code>*/miniConda/miniconda3/lib/R/library</code> ），然后黏贴到新服务器的相同目录下（记得备份一下新服务器的 <code>library</code> 文件夹 ），如果你够幸运的话就没啥问题了。</p>
-<p>但是我旧的R版本是 3.6 ，新的 R 版本是 4.0 ，复制黏贴过去运行R直接报错，这条路就不通了。</p>
+<p>这种做法不一定能成功，取决于两个系统的环境是否一致，比如我就遇到下面的问题：</p>
+<blockquote>
+<p>直接迁移 <code>library</code> 文件夹后遇到 <code>libicui18n.so.70</code> 缺失，根本原因在于：<strong>你迁移的 stringi 包是在旧环境中编译的，它硬编码依赖了当时存在的 ICU 库版本（70），而新环境的 Conda 里恰好没有这个精确版本的库</strong>。单纯移动文件无法解决这种底层系统库的依赖关系。</p>
+</blockquote>
 <h1 id="第二种方式批量安装">第二种方式，批量安装</h1>
 <h2 id="查找所有需要安装的-r-包">1. 查找所有需要安装的 R 包</h2>
 <p>我采用下面的命令行，在脚本文件夹中便利所有内容，找到所有加载R包的语句</p>
